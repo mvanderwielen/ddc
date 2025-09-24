@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Flowchart with LeaderLine</title>
+  <style>
+    .container {
+      display: flex;
+      padding: 20px;
+      gap: 20px;
+    }
+    .column {
+      flex: 1;
+      padding: 20px;
+      border: 0px solid #ccc;
+      text-align: center;
+    }
+    .box {
+      border: 1px solid #888;
+      padding: 15px;
+      margin-bottom: 40px; /* spacing for clarity */
+      background: #f9f9f9;
+      width: 100px;
+      height: 50px;
+    }
+  </style>
+  <!-- Load LeaderLine from CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/leader-line@1.0.7/leader-line.min.js"></script>
+</head>
+<body>
+  <div class="container">
+    <div class="column">
+      <div class="box" id="box1">Extern</div>
+      <div class="box" id="box2">Intern</div>
+    </div>
+    <div class="column">
+      <div class="box" id="box3">SEH</div>
+      <div class="box" id="box4">Huis/verpleeg-huis/ander ziekenhuis/etc.</div>
+    </div>
+    <div class="column">
+      <div class="box" id="box5">Patiënt SEH met opname indicatie</div>
+    </div>
+    <div class="column">
+      <div class="box" id="box6">Opname Kliniek</div>
+      <div class="box" id="box7">Opname AOA</div>
+      <div class="box" id="box8">Opname patiënt OBSU</div>
+    </div>
+    <div class="column">
+      <div class="box" id="box9">Wordt opname > 48 uur?</div>
+      <div class="box" id="box10">Wordt opname > 24 uur</div>
+    </div>
+    <div class="column">
+      <div class="box" id="box11">Huis/verpleeg-huis/ander ziekenhuis/etc.</div>
+    </div>
+  </div>
+
+  <script>
+  window.addEventListener('load', function () {
+    const lines = [];
+
+    function caption(text, opts) {
+      return LeaderLine.captionLabel(text, Object.assign({
+        fontSize: '20px',
+        fontWeight: '600',
+        outlineColor: '#fff'
+      }, opts || {}));
+    }
+
+    lines.push(new LeaderLine(
+      document.getElementById('box1'),
+      document.getElementById('box3'),
+      { color: '#333', size: 3, path: 'straight', startPlug: 'disc', endPlug: 'arrow3',
+        startLabel: caption('40') }
+    ));
+
+    lines.push(new LeaderLine(
+      document.getElementById('box2'),
+      document.getElementById('box3'),
+      { color: '#333', size: 3, path: 'straight', startPlug: 'disc', endPlug: 'arrow3',
+        startLabel: caption('10') }
+    ));
+
+    lines.push(new LeaderLine(
+      document.getElementById('box3'),
+      document.getElementById('box4'),
+      { color: '#333', size: 3, path: 'straight', startPlug: 'disc', endPlug: 'arrow3',
+        startLabel: caption('35') }
+    ));
+
+    lines.push(new LeaderLine(
+      document.getElementById('box3'),
+      document.getElementById('box5'),
+      { color: '#333', size: 3, path: 'straight', startPlug: 'disc', endPlug: 'arrow3',
+        startLabel: caption('15') }
+    ));
+
+    lines.push(new LeaderLine(
+      document.getElementById('box5'),
+      document.getElementById('box6'),
+      { color: '#333', size: 3, path: 'straight', startPlug: 'disc', endPlug: 'arrow3',
+        endLabel: caption('3') }
+    ));
+
+    lines.push(new LeaderLine(
+      document.getElementById('box5'),
+      document.getElementById('box7'),
+      { color: '#333', size: 3, path: 'straight', startPlug: 'disc', endPlug: 'arrow3',
+        endLabel: caption('8') }
+    ));
+
+    lines.push(new LeaderLine(
+      document.getElementById('box5'),
+      document.getElementById('box8'),
+      { color: '#333', size: 3, path: 'straight', startPlug: 'disc', endPlug: 'arrow3',
+        endLabel: caption('4') }
+    ));
+
+    lines.push(new LeaderLine(
+      document.getElementById('box9'),
+      document.getElementById('box6'),
+      { color: 'red', size: 3, path: 'straight', startPlug: 'disc', endPlug: 'arrow3',
+        startLabel: caption('7 ja', { color: 'red', fontWeight: '700' }) }
+    ));
+
+    lines.push(new LeaderLine(
+      document.getElementById('box10'),
+      document.getElementById('box7'),
+      { color: 'red', size: 3, path: 'straight', startPlug: 'disc', endPlug: 'arrow3',
+        startLabel: caption('1 ja', { color: 'red', fontWeight: '700' }) }
+    ));
+
+    lines.push(new LeaderLine(
+      document.getElementById('box7'),
+      document.getElementById('box9'),
+      { color: '#333', size: 3, path: 'straight', startPlug: 'disc', endPlug: 'arrow3',
+        startLabel: caption('') } // geen zichtbare tekst nodig
+    ));
+
+    lines.push(new LeaderLine(
+      document.getElementById('box8'),
+      document.getElementById('box10'),
+      { color: '#333', size: 3, path: 'straight', startPlug: 'disc', endPlug: 'arrow3',
+        startLabel: caption('') }
+    ));
+
+    lines.push(new LeaderLine(
+      document.getElementById('box9'),
+      document.getElementById('box11'),
+      { color: '#333', size: 3, path: 'straight', startPlug: 'disc', endPlug: 'arrow3',
+        startLabel: caption('2 nee') }
+    ));
+
+    lines.push(new LeaderLine(
+      document.getElementById('box10'),
+      document.getElementById('box11'),
+      { color: '#333', size: 3, path: 'straight', startPlug: 'disc', endPlug: 'arrow3',
+        startLabel: caption('3 nee') }
+    ));
+
+    // herpositioneer lines als window resized of page layout verandert
+    window.addEventListener('resize', function () {
+      lines.forEach(l => l.position());
+    });
+
+    // als je elementen dynamisch verschuift (scroll/drag), roep .position() aan
+    // bijvoorbeeld: container.addEventListener('scroll', () => lines.forEach(l=>l.position()));
+  });
+</script>
+</body>
+</html>
